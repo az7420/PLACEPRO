@@ -1,0 +1,142 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+  }
+
+  .dark {
+    --bg: #080d1a;
+    --surface: #0f1729;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #1e2d45;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    @apply bg-slate-100 dark:bg-[#060c18] text-slate-900 dark:text-slate-100 antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-slate-300 dark:bg-slate-700 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-slate-400 dark:bg-slate-600; }
+}
+
+@layer components {
+
+  /* ── Buttons ── */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5
+           bg-gradient-to-r from-indigo-600 to-violet-600
+           hover:from-indigo-500 hover:to-violet-500
+           text-white text-sm font-semibold rounded-xl shadow-md shadow-indigo-500/25
+           transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed active:scale-[0.97];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5
+           bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700
+           hover:bg-slate-50 dark:hover:bg-slate-700
+           text-slate-700 dark:text-slate-300 text-sm font-medium rounded-xl
+           transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-slate-300 focus:ring-offset-2
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5
+           bg-red-500 hover:bg-red-600 text-white text-sm font-semibold rounded-xl
+           transition-all duration-200 shadow-md shadow-red-500/20;
+  }
+
+  /* ── Cards ── */
+  .card {
+    @apply bg-white dark:bg-[#0f1729] rounded-2xl
+           shadow-[0_1px_3px_rgba(0,0,0,0.08),0_8px_24px_rgba(0,0,0,0.04)]
+           dark:shadow-[0_1px_3px_rgba(0,0,0,0.3),0_8px_24px_rgba(0,0,0,0.2)]
+           border border-slate-100 dark:border-slate-800/80 p-6;
+  }
+
+  /* ── Inputs ── */
+  .input-field {
+    @apply w-full px-4 py-2.5
+           bg-slate-50 dark:bg-slate-900/60
+           border border-slate-200 dark:border-slate-700
+           rounded-xl text-sm text-slate-900 dark:text-slate-100
+           placeholder-slate-400 dark:placeholder-slate-600
+           focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent
+           transition-all duration-200;
+  }
+
+  .label {
+    @apply block text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider mb-1.5;
+  }
+
+  /* ── Status badges ── */
+  .badge-pending     { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100  text-amber-700  dark:bg-amber-900/30  dark:text-amber-400; }
+  .badge-shortlisted { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-900/30 dark:text-indigo-400; }
+  .badge-offered     { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400; }
+  .badge-placed      { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-violet-100  text-violet-700  dark:bg-violet-900/30  dark:text-violet-400; }
+  .badge-rejected    { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-100     text-red-700     dark:bg-red-900/30     dark:text-red-400; }
+
+  /* ── Sidebar ── */
+  .sidebar-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
+           text-slate-500 dark:text-slate-400
+           hover:bg-indigo-50 dark:hover:bg-indigo-900/20
+           hover:text-indigo-700 dark:hover:text-indigo-400
+           transition-all duration-200 cursor-pointer;
+  }
+  .sidebar-link.active {
+    @apply bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-400;
+  }
+
+  /* ── Tables ── */
+  .table-container { @apply overflow-x-auto; }
+
+  .table { @apply w-full text-sm; }
+
+  .table thead { @apply bg-slate-50 dark:bg-slate-900/60; }
+
+  .table thead th {
+    @apply px-4 py-3.5 text-left text-[11px] font-bold text-slate-400 dark:text-slate-500
+           uppercase tracking-widest first:rounded-tl-xl last:rounded-tr-xl;
+  }
+
+  .table tbody tr {
+    @apply border-t border-slate-100 dark:border-slate-800
+           hover:bg-indigo-50/40 dark:hover:bg-indigo-900/10
+           transition-colors duration-150;
+  }
+
+  .table tbody td {
+    @apply px-4 py-3.5 text-slate-700 dark:text-slate-300;
+  }
+
+  /* ── Animations ── */
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Glassmorphism helper ── */
+  .glass {
+    @apply bg-white/10 dark:bg-white/5 backdrop-blur-md
+           border border-white/20 dark:border-white/10;
+  }
+}
